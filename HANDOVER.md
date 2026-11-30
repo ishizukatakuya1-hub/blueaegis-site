@@ -570,6 +570,43 @@ Web Analytics も GraphQL Analytics API も Free プランに含まれる。追�
 | c12 | https://unsplash.com/photos/nv7WX42LKjU | Paxson Woelber |
 
 
+## 8-11. IndexNow（Bing・Yandex への更新通知、2026年11月30日 追加）
+
+新しいページを出したときに、クロールを待たずに検索エンジン側へ「このURLが更新された」と
+知らせる仕組み。2026-11-30 のユーザー依頼（「IndexNowもやって」）で入れた。
+
+### 鍵
+
+直下の **`f99a1cafd7c788b028acc8c705764a6b.txt`**（中身はファイル名と同じ鍵の文字列）。
+この鍵は**公開前提の値**で、§4-4 の禁止対象ではない。IndexNow は「その鍵のファイルが
+そのドメインに置かれていること」をもって所有権の確認とするので、秘匿すると機能しない。
+Cloudflare の解析トークンと同じ扱い。
+
+**このファイルを消す・名前を変えると送信が 403 で弾かれる。** `build.js` の `SKIP_TOP` は
+`.md` だけを除くので、直下の `.txt` は `robots.txt` と同じ経路で `_site/` に複製される。
+
+### 送信
+
+```bash
+curl -X POST https://api.indexnow.org/IndexNow \
+  -H 'Content-Type: application/json' \
+  -d '{"host":"blueaegis.co.jp","key":"f99a1cafd7c788b028acc8c705764a6b","urlList":["https://blueaegis.co.jp/..."]}'
+```
+
+200 または 202 が成功。一括送信は1リクエスト10,000URLまで。`api.indexnow.org` に送れば
+Bing・Yandex・Naver・Seznam に配られる。
+
+### Google には効かない
+
+**Google は IndexNow に参加していない。** Google 側は Search Console（§7・§8-4）が正本で、
+新しいページの反映を早めたいときは URL検査 → インデックス登録をリクエストする。
+ここを混同しないこと。
+
+### 外部通信
+
+`api.indexnow.org` はこのプロジェクトの環境の許可ホストに追加した（2026-11-30）。
+許可が外れると送信できない。送信は任意なので、落ちてもサイトの配信には影響しない。
+
 ## 9. ユーザーとのやり取りで守ること
 
 - **選択肢は必ず `AskUserQuestion`（ボタンUI）で示す。** 本文に箇条書きで並べて「どれにしますか」と聞くのは禁止（ユーザーのグローバル指示）。過去に2回指摘されている
