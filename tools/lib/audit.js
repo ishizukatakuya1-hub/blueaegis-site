@@ -283,6 +283,13 @@ function audit(outDir) {
         continue;
       }
       linked.add(target);
+      /* #from=… は問い合わせの出所（script.js が読んで #contact へ移動する）。id ではない。
+         代わりに、移動先の #contact が実在することを確かめる。 */
+      if (frag && frag.startsWith('from=') && target.endsWith('.html')) {
+        const t = pages.get(target);
+        if (t && !t.ids.has('contact')) errors.push(at(`問い合わせ欄（#contact）がありません: ${raw}`));
+        continue;
+      }
       if (frag && target.endsWith('.html')) {
         const t = pages.get(target);
         if (t && !t.ids.has(frag)) warnings.push(at(`リンク先に id がありません: ${raw}`));

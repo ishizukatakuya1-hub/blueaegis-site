@@ -24,6 +24,23 @@
   for (var j = 0; j < els.length; j++) io.observe(els[j]);
 })();
 
+/* 問い合わせの出所：記事側の導線は「index.html#from=記事のパス」で来る。
+   クエリではなくフラグメントにしているのは、記事の数だけトップページの別URLを作らないため。
+   出所を控えたら、アドレス欄を #contact に戻して問い合わせ欄まで移動する。
+   旧形式（?from=...#contact）のリンクも下の処理で引き続き読める。 */
+var FROM = '';
+(function(){
+  var m = /^#from=(.+)$/.exec(window.location.hash);
+  if (!m) return;
+  FROM = m[1];
+  try { history.replaceState(null, '', window.location.pathname + window.location.search + '#contact'); } catch (e) {}
+  var go = function(){
+    var t = document.getElementById('contact');
+    if (t) t.scrollIntoView();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
 /* 問い合わせ：選択内容から mailto の下書きを組み立てる。
    外部サービスを介さないため、送信するまでデータはどこにも渡らない。
    表示文言はフォームの data 属性から読むので、このファイルは日英共通で使える。 */
@@ -40,7 +57,7 @@
     /* どの記事を読んで相談に至ったかを本文に添える。
        記事側の導線が ?from=... を付けてくるので、それを読むだけ。
        外部へ送るものは何もなく、本人が送信するメールに1行入るだけ。 */
-    var m = /[?&]from=([^&]+)/.exec(window.location.search);
+    var m = FROM ? [null, FROM] : /[?&]from=([^&]+)/.exec(window.location.search);
     var src = '';
     if (m) {
       try { src = decodeURIComponent(m[1]); } catch (e) { src = ''; }

@@ -629,8 +629,22 @@ function relatedHtml(desc, cls, siblings, tagsOf) {
       const shared = mine.filter(t => theirs.includes(t)).length;
       return { s, shared, date: seo.isoDate(s.metaLine) || '' };
     })
-    .sort((a, b) => b.shared - a.shared || (a.date < b.date ? 1 : -1))
-    .slice(0, RELATED_MAX);
+    .sort((a, b) => b.shared - a.shared || (a.date < b.date ? 1 : -1));
+
+  /* タグの重なりだけで選ぶと、タグの少ない記事や古い記事はどこからも選ばれず、
+     一覧ページからの1本しか被リンクが無くなる（2026-12-14 Ahrefs で13件）。
+     最後の1枠は「日付で1つ前の記事」に充て、どの記事も少なくとも1本は記事から辿れるようにする。 */
+  const top = scored.slice(0, RELATED_MAX);
+  const myDate = seo.isoDate(desc.metaLine) || '';
+  const older = scored
+    .filter(x => x.date && myDate && (x.date < myDate || (x.date === myDate && x.s.relPath < desc.relPath)))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (a.s.relPath < b.s.relPath ? 1 : -1)))[0];
+  if (older && !top.includes(older)) {
+    if (top.length >= RELATED_MAX) top.pop();
+    top.push(older);
+  }
+  scored.length = 0;
+  scored.push(...top);
 
   if (!scored.length) return '';
 
@@ -845,9 +859,13 @@ function finish(loaded, tagPages) {
     /* --- 問い合わせの出所 ---
        どの記事を読んで相談に至ったのかが、届くメールの本文で分かるようにする。
        外部サービスもCookieも使わない。パスを1つ足すだけ。
-       トップ自身の導線は「#contact」なので、ここでは書き換わらない。 */
+       トップ自身の導線は「#contact」なので、ここでは書き換わらない。
+       出所はクエリ（?from=）ではなくフラグメント（#from=）に載せる。クエリにすると記事の数だけ
+       「別のトップページURL」ができ、クローラーが重複URL・被リンク1本のページとして数える
+       （2026-12-14 Ahrefs で163件）。フラグメントはクローラーに送られない。script.js が読んで
+       #contact まで移動する。 */
     html = html.replace(/href="([^"]*index\.html)#contact"/g,
-      (m, to) => `href="${to}?from=${rel.split('/').map(encodeURIComponent).join('/')}#contact"`);
+      (m, to) => `href="${to}#from=${rel.split('/').map(encodeURIComponent).join('/')}"`);
 
     html = stampAssets(html);
 
