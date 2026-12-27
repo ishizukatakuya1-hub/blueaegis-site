@@ -9,3 +9,4 @@ HANDOVER.private.md
 .env
 .env.*
 !.env.example
+indexnow-urls.txt

@@ -596,6 +596,19 @@ curl -X POST https://api.indexnow.org/IndexNow \
 200 または 202 が成功。一括送信は1リクエスト10,000URLまで。`api.indexnow.org` に送れば
 Bing・Yandex・Naver・Seznam に配られる。
 
+### 自動送信（2026-12-28 追加）
+
+配信（`.github/workflows/pages.yml`）に組み込んである。手で送る必要はない。
+
+1. build ジョブで `node tools/indexnow.js plan` が、各ページの「本文の指紋」（title・description・
+   `<main>` の文字。関連記事の枠と script/style は除く）を `_site/indexnow-manifest.json` に書き、
+   公開中の同じファイルと比べて、新規・本文が変わったURLだけを `indexnow-urls.txt` に出す。
+   CSS の版番号やナビの変更だけでは送らない。noindex のページは送らない。
+2. deploy の後の indexnow ジョブで `node tools/indexnow.js submit` が送る。失敗しても配信は止めない。
+
+`indexnow-manifest.json` は公開物に含まれる（前回との比較に使う）。消すと次の配信で全ページを送る。
+同じ仕組みを blueaegis-net にも入れてある（`tools/indexnow.js` は同じもの）。
+
 ### Google には効かない
 
 **Google は IndexNow に参加していない。** Google 側は Search Console（§7・§8-4）が正本で、

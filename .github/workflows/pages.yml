@@ -35,6 +35,16 @@ jobs:
       - name: パンくず（BreadcrumbList）の検査
         run: node scripts/check-breadcrumbs.js
 
+      - name: IndexNow に送るURLを決める（本文が変わったページだけ）
+        run: node tools/indexnow.js plan
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-urls
+          path: indexnow-urls.txt
+          if-no-files-found: ignore
+          retention-days: 7
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -50,3 +60,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 配信が済んでから IndexNow（Bing など）に更新を知らせる。失敗しても配信には影響しない。
+  # Google は IndexNow に参加していない（Search Console が正本）。HANDOVER.md §8-11。
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: indexnow-urls
+      - name: IndexNow に送信
+        run: node tools/indexnow.js submit
