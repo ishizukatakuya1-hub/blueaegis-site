@@ -16,7 +16,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="home">
+<body class="home signature">
 
 <header>
   <div class="wrap headbar">
@@ -37,44 +37,47 @@
       <text x="110" y="68" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="bold" letter-spacing="-1" fill="#0A2A4F">blue<tspan fill="#1E5FA8">aegis</tspan></text>
       <text x="112" y="96" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="3" fill="#6B7684">Blue Aegis Inc.</text>
     </svg>
-    <nav>
+    <nav class="desktop-nav" aria-label="メインナビゲーション">
       <a href="#issues">課題から探す</a>
       <a href="#business">事業内容</a>
-      <a href="blog/index.html">ブログ</a>
-      <a href="insights/index.html">規制解説</a>
       <a href="#portfolio">知的財産</a>
-      <a href="patents.html">登録済みの特許</a>
-      <a href="#licensing">ライセンス</a>
+      <a href="#journal">情報発信</a>
       <a href="#company">会社概要</a>
-      <a href="#contact">お問い合わせ</a>
+      <a href="#contact" class="nav-contact">お問い合わせ</a>
       <a class="lang" href="en/index.html" hreflang="en">EN</a>
     </nav>
+    <details class="mobile-menu"><summary>メニュー</summary><nav aria-label="メインナビゲーション">
+      <a href="#issues">課題から探す</a>
+      <a href="#business">事業内容</a>
+      <a href="#portfolio">知的財産</a>
+      <a href="#journal">情報発信</a>
+      <a href="#company">会社概要</a>
+      <a href="#contact" class="nav-contact">お問い合わせ</a>
+      <a class="lang" href="en/index.html" hreflang="en">EN</a>
+    </nav></details>
   </div>
 </header>
 
 <div class="hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <div class="hero-label">The Shield for the Intelligent Age</div>
+      <h1>社会の変化を読み、<br>事業の未来をつくる。</h1>
+      <p>規制・技術・社会構造の変化から生まれる事業課題に向き合い、技術と知的財産を組み合わせて、ライセンス・共同開発・サービスの事業化を検討します。</p>
+      <div class="hero-cta"><a class="primary" href="#contact">事業課題を相談する</a><a href="patents.html">登録済みの特許を見る</a></div>
+    </div>
+    <div class="hero-image" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="proof" aria-label="知的財産の状況">
   <div class="wrap">
-    <svg viewBox="0 0 380 130" role="img" aria-label="Blue Aegis Inc.">
-      <defs>
-        <path id="sh2" d="M60 8 L108 26 V62 C108 92 88 116 60 134 C32 116 12 92 12 62 V26 Z"/>
-        <clipPath id="cl2"><use href="#sh2"/></clipPath>
-      </defs>
-      <g transform="translate(0,6) scale(0.82)">
-        <g clip-path="url(#cl2)">
-          <rect class="band b1" x="0" y="8" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b2" x="0" y="36" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b3" x="0" y="64" width="120" height="22" fill="#4FB3D9"/>
-          <rect class="band b4" x="0" y="92" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b5" x="0" y="120" width="120" height="20" fill="#FFFFFF"/>
-        </g>
-      </g>
-      <text class="wm" x="110" y="68" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="bold" letter-spacing="-1" fill="#FFFFFF">blue<tspan fill="#4FB3D9">aegis</tspan></text>
-      <text class="wm" x="112" y="96" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="3" fill="#9FB3C8">Blue Aegis Inc.</text>
-    </svg>
-    <h1>プロセスをスマートに。<br>未来を堅牢に。</h1>
-    <p>社会の変化を先読みし、次の事業課題の解決に取り組みます。規制、技術、社会構造の変化から生まれる課題を起点に、技術と知的財産を組み合わせ、ライセンス、共同開発、サービスの事業化といった方法を検討します。</p>
-    <div class="tagline-en">The Shield for the Intelligent Age</div>
-    <div class="hero-cta"><a class="primary" href="#contact">事業課題を相談する</a><a href="patents.html">登録済みの特許を見る</a></div>
+    <div class="proof-top">
+      <div class="proof-heading"><a href="#portfolio">知的財産</a><span>2026年12月28日時点</span></div>
+      <div class="proof-metric"><strong>162</strong><span>国内特許出願・累計</span></div>
+      <div class="proof-metric"><strong>5</strong><span>特許査定・登録手続中</span></div>
+      <div class="proof-metric"><strong>1</strong><span>登録済み特許</span></div>
+    </div>
+    <p class="proof-note">2026年12月28日時点・国内出願・自社創出／うち5件が特許査定を受け登録手続中、1件が登録済み（<a href="patents.html">特許第7946311号の内容と想定される利用場面</a>）。件数は累計で、分割出願と、国内優先権の主張を伴う出願およびその基礎とした出願をそれぞれ1件と数えています。現在係属している件数ではありません。</p>
   </div>
 </div>
 
@@ -84,32 +87,32 @@
     <div class="lead">こんな課題を抱えていませんか</div>
     <p class="intro">制度や技術が変わると、これまで回っていた業務に確認の抜けや説明のつかない部分が生まれます。近いものがあれば、そこからご相談ください。</p>
     <div class="domains issues">
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 15.5c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3M14 10h4M14 13.5h3"/></svg></div>
         <h3>本人確認の制度変更に、業務が追いつかない</h3>
         <p>認められる確認方法が変わるため、いまの手順の見直しと、新しい方法では確認が難しい方への対応が必要になっている。</p>
         <p class="rel">関連する解説：<a href="insights/aml-ekyc-2027.html">犯収法の改正</a>／<a href="insights/kyc-procedure-verifiability.html">本人確認の検証可能性</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
         <h3>AIを導入したが、権限と責任の説明ができない</h3>
         <p>AIに何を任せてよいのか、下された判断を誰がどう説明するのか。監査や取引先から問われたときに示せる記録が揃っていない。</p>
         <p class="rel">関連する解説：<a href="insights/ai-agent-authority-controls.html">AIエージェントの権限</a>／<a href="insights/ai-accountability-records.html">AIの説明責任と記録</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/></svg></div>
         <h3>金融・暗号資産の業務で、記録と統制が問われる</h3>
         <p>重要な情報に誰が触れたのか、裏付けとなる資産が確かにあるのか。規制の対象が広がり、社内の管理体制を示す必要が出てきた。</p>
         <p class="rel">関連する解説：<a href="insights/crypto-fiea-insider.html">暗号資産の内部者取引規制</a>／<a href="insights/stablecoin-reserve-verification.html">準備金の検証</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div>
         <h3>情報セキュリティと、暗号・鍵の管理に不安がある</h3>
         <p>事故が起きたとき、情報を守り、影響の範囲を把握し、限られた時間で報告できるか。鍵の管理にかかる負担も、できるだけ増やしたくない。</p>
         <p class="rel">関連する解説：<a href="insights/cyber-response-act-incident-reporting.html">サイバー対処能力強化法</a>／<a href="insights/appi-2026-breach-reporting.html">個人情報の漏えい報告</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11L12 4l8.5 7M6 9.3V20h12V9.3M10 20v-5h4v5"/></svg></div>
         <h3>相続や資産承継の手続に、抜け漏れが起きる</h3>
         <p>財産や関係者の情報が分散し、期限のある手続が並行する。担当者の経験に頼った確認では、抜けに気づきにくい。</p>
         <p class="rel">関連する解説：<a href="insights/inheritance-workflow-and-shigyo-boundary.html">相続手続と士業の分担</a>／<a href="insights/property-record-certificate.html">所有不動産記録証明</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 18.5h19M4.5 18.5V16a7.5 7.5 0 0 1 15 0v2.5M9.5 9.3V5.5h5v3.8M12 5.5v3.5"/></svg></div>
         <h3>製品や現場作業の適合を、後から示せない</h3>
         <p>承認や基準の範囲内で使われているか、必要な資格を持つ人が作業したか。確認はしていても、証拠として残っていない。</p>
         <p class="rel">関連する解説：<a href="insights/samd-approved-scope.html">プログラム医療機器の承認範囲</a>／<a href="insights/worksite-qualification-matching.html">作業と資格の突合</a></p>
@@ -123,15 +126,15 @@
 <section id="message" class="message" data-word="MESSAGE">
   <div class="wrap">
     <h2>MESSAGE</h2>
-    <div class="lead">知的財産は、事業を前に進めるためにあります。</div>
-    <p>新しい規制が施行されるたび、多くの事業者が「やりたいことを実行できない理由」に直面します。基準を満たしていることを自ら示せなければ、サービスを世に出せず、取引を続けられず、監査を通せない。これは技術の課題であるより、立証の課題です。</p>
+    <div class="message-feature"><div class="lead">知的財産は、事業を前に進めるためにあります。</div><div class="message-visual" aria-hidden="true"></div></div>
+    <div class="message-body"><p>新しい規制が施行されるたび、多くの事業者が「やりたいことを実行できない理由」に直面します。基準を満たしていることを自ら示せなければ、サービスを世に出せず、取引を続けられず、監査を通せない。これは技術の課題であるより、立証の課題です。</p>
     <p>当社が保有する権利は、その立証を人手の運用ではなく仕組みとして担う技術に対するものです。だからこそ、私たちは権利を自社で囲い込みません。実施される方の手に渡ってはじめて、その技術は止まっていた事業を動かします。</p>
-    <p>私たちは、権利を行使することによってではなく、実施を可能にすることによって収益を得ます。ライセンスの条件を、実施の妨げにならない水準で設計しているのはそのためです。権利範囲を必要以上に広げないのも、同じ理由によります。</p>
+    <p>私たちは、知的財産を活かし、お客様の事業の前進を後押しすることを目指します。ライセンスの条件を、実施の妨げにならない水準で設計しているのはそのためです。権利範囲を必要以上に広げないのも、同じ理由によります。</p>
     <div class="pull">お客様の事業が前に進んだとき、私たちの知的財産ははじめて価値を持ちます。</div>
+    </div>
   </div>
 </section>
-
-<div class="photoband band1"><p class="bandcopy">立証を、運用ではなく仕組みで。</p></div>
+
 
 <section id="business" data-word="BUSINESS">
   <div class="wrap">
@@ -209,8 +212,7 @@
     <h2>PORTFOLIO</h2>
     <div class="lead">知的財産</div>
     <p class="intro">当社が保有する特許出願は、すべて自社で創出し、自社で明細書を起案したものです。外部からの取得や買収によるものは含みません。</p>
-    <div class="stat"><b>162</b><span>件の特許出願（累計）</span></div>
-    <p class="stat-note">2026年12月28日時点・国内出願・自社創出／うち5件が特許査定を受け登録手続中、1件が登録済み（<a href="patents.html">特許第7946311号の内容と想定される利用場面</a>）。件数は累計で、分割出願と、国内優先権の主張を伴う出願およびその基礎とした出願をそれぞれ1件と数えています。現在係属している件数ではありません。</p>
+
     <div class="pol">
       <div>
         <h3>創出から権利化まで自社で完結</h3>
@@ -225,10 +227,11 @@
         <p>関係する法令および標準の改正を継続的に監視し、権利の射程が施行後の実務と乖離しないよう出願を設計しています。</p>
       </div>
     </div>
+    <div class="portfolio-actions"><a href="patents.html">登録済みの特許を見る</a><a href="#contact">知的財産について相談する</a></div>
   </div>
 </section>
 
-<div class="photoband band2"><p class="bandcopy">権利を行使するのではなく、実施を可能にする。</p></div>
+<div class="photoband band2"><p class="bandcopy">知的財産は、事業の前進を阻むものではなく、後押しするものである。</p></div>
 
 <section id="licensing" data-word="LICENSING">
   <div class="wrap">
@@ -283,28 +286,15 @@
     </ol>
 
     <div class="lead">よくあるご質問</div>
-    <dl class="faq">
-      <dt>どの技術や特許が関係するのか分からなくても相談できますか。</dt>
-      <dd>ご相談いただけます。お困りの業務や状況だけをお知らせください。関係する技術があるかどうかは当社側で検討します。</dd>
-
-      <dt>特許のライセンス以外の形でも相談できますか。</dt>
-      <dd>ご相談いただけます。共同開発や共同事業のほか、当社がサービスやソフトウェア（SaaSを含む）として事業化する可能性の検討も対象です。現在提供中のサービスをご案内するものではなく、実現の可否は課題ごとに検討します。</dd>
-
-      <dt>まだ登録されていない出願中の技術も対象になりますか。</dt>
-      <dd>対象になります。出願中の段階では、特許を受ける権利の譲渡、または登録後の実施許諾を約する形での契約が可能です。登録の見込みについては、審査の状況を踏まえてご説明します。</dd>
-
-      <dt>秘密保持契約は必要ですか。</dt>
-      <dd>公開前の出願についてご説明する場合は必要です。すでに公開されている出願のみを対象とする場合は、締結せずに進めることもできます。</dd>
-
-      <dt>実施料の水準はどのように決まりますか。</dt>
-      <dd>実施の規模、独占の有無、対象地域によって異なるため、一律の水準は設けていません。協議の初期段階で、算定の考え方をお示しします。</dd>
-
-      <dt>海外での実施も許諾できますか。</dt>
-      <dd>権利が存在する国においては可能です。現時点で登録されている国、および出願中の国については、対象の技術ごとにご説明します。</dd>
-
-      <dt>特定の課題に対して新たに発明してもらうことはできますか。</dt>
-      <dd>共同開発の形でご相談を承ります。既存の出願と隣接する課題であれば、その内容を踏まえて検討を始められます。</dd>
-    </dl>
+    <div class="faq faq-accordion">
+      <details open><summary>どの技術や特許が関係するのか分からなくても相談できますか。</summary><div class="faq-answer">ご相談いただけます。お困りの業務や状況だけをお知らせください。関係する技術があるかどうかは当社側で検討します。</div></details>
+      <details><summary>特許のライセンス以外の形でも相談できますか。</summary><div class="faq-answer">ご相談いただけます。共同開発や共同事業のほか、当社がサービスやソフトウェア（SaaSを含む）として事業化する可能性の検討も対象です。現在提供中のサービスをご案内するものではなく、実現の可否は課題ごとに検討します。</div></details>
+      <details><summary>まだ登録されていない出願中の技術も対象になりますか。</summary><div class="faq-answer">対象になります。出願中の段階では、特許を受ける権利の譲渡、または登録後の実施許諾を約する形での契約が可能です。登録の見込みについては、審査の状況を踏まえてご説明します。</div></details>
+      <details><summary>秘密保持契約は必要ですか。</summary><div class="faq-answer">公開前の出願についてご説明する場合は必要です。すでに公開されている出願のみを対象とする場合は、締結せずに進めることもできます。</div></details>
+      <details><summary>実施料の水準はどのように決まりますか。</summary><div class="faq-answer">実施の規模、独占の有無、対象地域によって異なるため、一律の水準は設けていません。協議の初期段階で、算定の考え方をお示しします。</div></details>
+      <details><summary>海外での実施も許諾できますか。</summary><div class="faq-answer">権利が存在する国においては可能です。現時点で登録されている国、および出願中の国については、対象の技術ごとにご説明します。</div></details>
+      <details><summary>特定の課題に対して新たに発明してもらうことはできますか。</summary><div class="faq-answer">共同開発の形でご相談を承ります。既存の出願と隣接する課題であれば、その内容を踏まえて検討を始められます。</div></details>
+    </div>
   </div>
 </section>
 

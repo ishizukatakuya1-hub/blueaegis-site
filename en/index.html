@@ -16,7 +16,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="../style.css">
 </head>
-<body class="home">
+<body class="home signature">
 
 <header>
   <div class="wrap headbar">
@@ -37,44 +37,47 @@
       <text x="110" y="68" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="bold" letter-spacing="-1" fill="#0A2A4F">blue<tspan fill="#1E5FA8">aegis</tspan></text>
       <text x="112" y="96" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="3" fill="#6B7684">Blue Aegis Inc.</text>
     </svg>
-    <nav>
+    <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#issues">Challenges</a>
       <a href="#business">Business</a>
-      <a href="insights/index.html">Insights</a>
-      <a href="blog/index.html">Blog</a>
       <a href="#portfolio">Portfolio</a>
-      <a href="patents.html">Patents</a>
-      <a href="#licensing">Licensing</a>
+      <a href="#journal">Insights</a>
       <a href="#company">Company</a>
-      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-contact">Contact</a>
       <a class="lang" href="../index.html" hreflang="ja">日本語</a>
     </nav>
+    <details class="mobile-menu"><summary>Menu</summary><nav aria-label="Main navigation">
+      <a href="#issues">Challenges</a>
+      <a href="#business">Business</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#journal">Insights</a>
+      <a href="#company">Company</a>
+      <a href="#contact" class="nav-contact">Contact</a>
+      <a class="lang" href="../index.html" hreflang="ja">日本語</a>
+    </nav></details>
   </div>
 </header>
 
 <div class="hero">
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <div class="hero-label">The Shield for the Intelligent Age</div>
+      <h1>Anticipate change.<br>Build what comes next.</h1>
+      <p>We address business challenges arising from changes in regulation, technology and society. We combine technology and intellectual property to explore licensing, joint development and new services.</p>
+      <div class="hero-cta"><a class="primary" href="#contact">Discuss a business problem</a><a href="patents.html">See our registered patent</a></div>
+    </div>
+    <div class="hero-image" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="proof" aria-label="IP portfolio status">
   <div class="wrap">
-    <svg viewBox="0 0 380 130" role="img" aria-label="Blue Aegis Inc.">
-      <defs>
-        <path id="sh2" d="M60 8 L108 26 V62 C108 92 88 116 60 134 C32 116 12 92 12 62 V26 Z"/>
-        <clipPath id="cl2"><use href="#sh2"/></clipPath>
-      </defs>
-      <g transform="translate(0,6) scale(0.82)">
-        <g clip-path="url(#cl2)">
-          <rect class="band b1" x="0" y="8" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b2" x="0" y="36" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b3" x="0" y="64" width="120" height="22" fill="#4FB3D9"/>
-          <rect class="band b4" x="0" y="92" width="120" height="22" fill="#FFFFFF"/>
-          <rect class="band b5" x="0" y="120" width="120" height="20" fill="#FFFFFF"/>
-        </g>
-      </g>
-      <text class="wm" x="110" y="68" font-family="Arial,Helvetica,sans-serif" font-size="44" font-weight="bold" letter-spacing="-1" fill="#FFFFFF">blue<tspan fill="#4FB3D9">aegis</tspan></text>
-      <text class="wm" x="112" y="96" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="3" fill="#9FB3C8">Blue Aegis Inc.</text>
-    </svg>
-    <h1>Make the process smart.<br>Make the future sound.</h1>
-    <p>We look ahead to how society is changing and work on the business problems that come next. Starting from the problems that shifts in regulation, technology and social structure create, we combine technology with intellectual property and consider the route that fits: licensing, joint development, or building a service.</p>
-    <div class="tagline-en">The Shield for the Intelligent Age</div>
-    <div class="hero-cta"><a class="primary" href="#contact">Discuss a business problem</a><a href="patents.html">See our registered patent</a></div>
+    <div class="proof-top">
+      <div class="proof-heading"><a href="#portfolio">Intellectual property</a><span>As of 28 Dec 2026</span></div>
+      <div class="proof-metric"><strong>162</strong><span>Cumulative Japanese patent filings</span></div>
+      <div class="proof-metric"><strong>5</strong><span>Allowed, awaiting registration</span></div>
+      <div class="proof-metric"><strong>1</strong><span>Registered patent</span></div>
+    </div>
+    <p class="proof-note">As of 28 December 2026 · Japanese national filings · all created in house · five allowed and awaiting registration · one registered (<a href="patents.html">what JP Patent No. 7946311 covers</a>). This is a cumulative count: divisional applications, applications claiming domestic priority, and the earlier applications they are based on are each counted once. It is not the number currently pending.</p>
   </div>
 </div>
 
@@ -84,32 +87,32 @@
     <div class="lead">Is any of this familiar?</div>
     <p class="intro">When rules or technology change, work that used to run smoothly develops gaps: checks that get missed, decisions no one can explain. If something here is close to your situation, start there.</p>
     <div class="domains issues">
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="8.5" cy="10.5" r="2"/><path d="M5.5 15.5c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3M14 10h4M14 13.5h3"/></svg></div>
         <h3>Identity checks are changing faster than our process</h3>
         <p>The permitted methods are changing. Current procedures need revisiting, and so does the handling of people who will find the new methods difficult to use.</p>
         <p class="rel">Related reading: <a href="insights/aml-ekyc-2027.html">Japan&rsquo;s 2027 identity verification rules</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></div>
         <h3>We adopted AI but cannot explain authority or responsibility</h3>
         <p>What may be left to AI, and who explains the decisions it makes? When an auditor or a customer asks, the records needed to answer are not in place.</p>
         <p class="rel">Related reading: <a href="insights/eu-ai-act-transparency.html">EU AI Act transparency obligations</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/></svg></div>
         <h3>Records and controls are under scrutiny in finance and crypto-assets</h3>
         <p>Who had access to material information? Do the backing assets really exist? As regulation widens, internal controls have to be shown, not just described.</p>
         <p class="rel">Related reading: <a href="insights/crypto-fiea-insider.html">Insider trading rules for crypto-assets</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg></div>
         <h3>We are uneasy about information security, cryptography and key management</h3>
         <p>If an incident occurs, can we protect the information, establish how far the impact reaches, and report in the time available? And we want to add as little as possible to the burden of managing keys.</p>
         <p class="rel">Related reading: <a href="insights/cyber-response-act-incident-reporting.html">Cyber incident reporting</a> · <a href="insights/appi-2026-breach-reporting.html">Personal data breach reporting</a></p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 11L12 4l8.5 7M6 9.3V20h12V9.3M10 20v-5h4v5"/></svg></div>
         <h3>Steps get missed in inheritance and asset succession</h3>
         <p>Information on assets and people is scattered, and procedures with deadlines run in parallel. Checks that rely on individual experience make gaps hard to notice.</p>
         <p class="rel">Related reading: <a href="../insights/inheritance-workflow-and-shigyo-boundary.html" hreflang="ja">Inheritance procedures and licensed professions</a> (in Japanese only)</p>
       </div>
-      <div class="domain">
+      <div class="domain"><div class="topic-icon" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 18.5h19M4.5 18.5V16a7.5 7.5 0 0 1 15 0v2.5M9.5 9.3V5.5h5v3.8M12 5.5v3.5"/></svg></div>
         <h3>We cannot show afterwards that a product or job was compliant</h3>
         <p>Was it used within its approval or standard? Did someone with the right qualification do the work? The checks were made, but no evidence remains.</p>
         <p class="rel">Related reading: <a href="insights/samd-approved-scope.html">Approved scope of medical software</a></p>
@@ -123,15 +126,15 @@
 <section id="message" class="message" data-word="MESSAGE">
   <div class="wrap">
     <h2>MESSAGE</h2>
-    <div class="lead">Intellectual property exists to move a business forward.</div>
-    <p>Every time a new regulation takes effect, businesses run into a reason they cannot do what they set out to do. Unable to demonstrate that they meet the standard, they cannot launch the service, cannot keep the contract, cannot pass the audit. Less a problem of engineering than a problem of proof.</p>
+    <div class="message-feature"><div class="lead">Intellectual property exists to move a business forward.</div><div class="message-visual" aria-hidden="true"></div></div>
+    <div class="message-body"><p>Every time a new regulation takes effect, businesses run into a reason they cannot do what they set out to do. Unable to demonstrate that they meet the standard, they cannot launch the service, cannot keep the contract, cannot pass the audit. Less a problem of engineering than a problem of proof.</p>
     <p>The rights we hold cover technology that carries that burden of proof structurally, rather than through manual process. Which is precisely why we do not keep those rights to ourselves. The technology only moves a stalled business once it is in the hands of the people implementing it.</p>
-    <p>We earn our income by making implementation possible, not by enforcing rights. That is why we set licence terms at a level that does not obstruct implementation, and why we do not claim scope beyond what we need.</p>
+    <p>We aim to help our clients move their businesses forward through intellectual property. That is why we set licence terms at a level that does not obstruct implementation, and why we do not claim scope beyond what we need.</p>
     <div class="pull">Our intellectual property acquires its value at the moment your business moves forward.</div>
+    </div>
   </div>
 </section>
-
-<div class="photoband band1"><p class="bandcopy">Proof by design, not by procedure.</p></div>
+
 
 <section id="business" data-word="BUSINESS">
   <div class="wrap">
@@ -209,8 +212,7 @@
     <h2>PORTFOLIO</h2>
     <div class="lead">Intellectual property</div>
     <p class="intro">Every patent application we hold was invented in house and drafted in house. None was acquired from third parties or obtained through acquisition.</p>
-    <div class="stat"><b>162</b><span>patent applications filed to date</span></div>
-    <p class="stat-note">As of 28 December 2026 · Japanese national filings · all created in house · five allowed and awaiting registration · one registered (<a href="patents.html">what JP Patent No. 7946311 covers</a>). This is a cumulative count: divisional applications, applications claiming domestic priority, and the earlier applications they are based on are each counted once. It is not the number currently pending.</p>
+
     <div class="pol">
       <div>
         <h3>Invention through prosecution, in house</h3>
@@ -225,10 +227,11 @@
         <p>We monitor amendments to the relevant legislation and standards continuously, and design filings so that claim scope does not drift away from practice once a rule takes effect.</p>
       </div>
     </div>
+    <div class="portfolio-actions"><a href="patents.html">View our registered patent</a><a href="#contact">Discuss intellectual property</a></div>
   </div>
 </section>
 
-<div class="photoband band2"><p class="bandcopy">We earn by enabling use, not by enforcing rights.</p></div>
+<div class="photoband band2"><p class="bandcopy">Intellectual property should enable progress, not stand in its way.</p></div>
 
 <section id="licensing" data-word="LICENSING">
   <div class="wrap">
@@ -283,28 +286,15 @@
     </ol>
 
     <div class="lead">Questions we are often asked</div>
-    <dl class="faq">
-      <dt>Can we contact you without knowing which technology or patent is relevant?</dt>
-      <dd>Yes. Tell us only about the work or situation that is causing difficulty. Working out whether any of our technology is relevant is our job.</dd>
-
-      <dt>Can we talk to you about something other than a patent licence?</dt>
-      <dd>Yes. That includes joint development, a joint business, and whether we might develop a service or software product ourselves, including software as a service. This does not refer to a service on offer today; whether it is feasible is considered problem by problem.</dd>
-
-      <dt>Are pending applications available, or only granted patents?</dt>
-      <dd>Pending applications are available. At that stage we can assign the right to obtain a patent, or agree now to grant a licence once the patent is granted. We will explain the prospects for grant in light of where prosecution stands.</dd>
-
-      <dt>Is a non-disclosure agreement required?</dt>
-      <dd>It is required if we are to discuss applications that have not yet been published. Where the discussion is limited to published applications, we can proceed without one.</dd>
-
-      <dt>How is the royalty rate set?</dt>
-      <dd>It varies with the scale of implementation, whether the licence is exclusive, and the territory, so we do not publish a standard rate. We set out how we calculate it early in the discussion.</dd>
-
-      <dt>Can we practise the technology outside Japan?</dt>
-      <dd>Where rights exist in that country, yes. We will tell you, for each technology, which countries are granted and which are pending.</dd>
-
-      <dt>Can you invent something for a specific problem we have?</dt>
-      <dd>We are glad to discuss it as joint development. Where the problem is adjacent to one of our existing filings, we can start from what that filing contains.</dd>
-    </dl>
+    <div class="faq faq-accordion">
+      <details open><summary>Can we contact you without knowing which technology or patent is relevant?</summary><div class="faq-answer">Yes. Tell us only about the work or situation that is causing difficulty. Working out whether any of our technology is relevant is our job.</div></details>
+      <details><summary>Can we talk to you about something other than a patent licence?</summary><div class="faq-answer">Yes. That includes joint development, a joint business, and whether we might develop a service or software product ourselves, including software as a service. This does not refer to a service on offer today; whether it is feasible is considered problem by problem.</div></details>
+      <details><summary>Are pending applications available, or only granted patents?</summary><div class="faq-answer">Pending applications are available. At that stage we can assign the right to obtain a patent, or agree now to grant a licence once the patent is granted. We will explain the prospects for grant in light of where prosecution stands.</div></details>
+      <details><summary>Is a non-disclosure agreement required?</summary><div class="faq-answer">It is required if we are to discuss applications that have not yet been published. Where the discussion is limited to published applications, we can proceed without one.</div></details>
+      <details><summary>How is the royalty rate set?</summary><div class="faq-answer">It varies with the scale of implementation, whether the licence is exclusive, and the territory, so we do not publish a standard rate. We set out how we calculate it early in the discussion.</div></details>
+      <details><summary>Can we practise the technology outside Japan?</summary><div class="faq-answer">Where rights exist in that country, yes. We will tell you, for each technology, which countries are granted and which are pending.</div></details>
+      <details><summary>Can you invent something for a specific problem we have?</summary><div class="faq-answer">We are glad to discuss it as joint development. Where the problem is adjacent to one of our existing filings, we can start from what that filing contains.</div></details>
+    </div>
   </div>
 </section>
 
