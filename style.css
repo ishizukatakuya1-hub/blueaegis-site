@@ -292,6 +292,7 @@ footer .legal a:hover{color:#B9C8D6; border-bottom-color:#4A5F73}
   .js .hero h1{animation-delay:.95s}
   .js .hero > .wrap > p{animation-delay:1.10s}
   .js .tagline-en{animation-delay:1.25s}
+  .js .hero-cta{opacity:0; animation:wm .7s ease 1.4s forwards}
   @keyframes band{from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none}}
   @keyframes wm{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
 }
@@ -488,6 +489,7 @@ section[data-word] > .wrap{position:relative; z-index:1}
 .home .lead{margin-bottom:26px}
 .home .lead + .cards, .home .lead + .domains, .home .lead + .cards3{margin-top:64px}
 .home .intro{margin-bottom:62px}
+.home .intro a{color:var(--blue)}
 /* 各セクションの説明文は、すぐ下のカード・表と同じ全幅に揃える（2026-10-02 ユーザー指定）。
    MESSAGE だけは見出しの文字の幅（下の .message の指定）。英語版も同じにするため、
    英語版の差分の .intro / .creed p の幅指定より強い html[lang] 付きでも外している */
@@ -870,3 +872,18 @@ html[lang="en"] .fhead{letter-spacing:.04em}
 
 /* 流れ図のSVGは幅に合わせて縮める（高さは指定しない） */
 .dgm-svg{display:block; width:100%; max-width:100%; height:auto}
+
+/* ---- トップの相談導線と「課題から探す」（2026-12-30） ----
+   主の導線は課題の相談、特許は補助。押す高さは 44px 以上を確保する */
+.hero-cta{display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:38px}
+.hero-cta a{color:var(--white); text-decoration:none; font-size:15px; line-height:1.6; padding:10px 0; border-bottom:1px solid rgba(255,255,255,.5)}
+.hero-cta a:hover{border-bottom-color:var(--cyan); color:var(--cyan)}
+.hero-cta a.primary{background:var(--white); color:var(--navy); font-weight:600; padding:13px 28px; border-bottom:0}
+.hero-cta a.primary:hover{background:var(--cyan); color:var(--navy)}
+/* 技術領域が3の倍数＋1のとき、最後の1枚を行の幅いっぱいに広げて空きのマスを作らない */
+.domains .domain:last-child:nth-child(3n+1){grid-column:1/-1}
+/* 提供の形態は4つなので 2×2 に組む */
+.cards3.cards2{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
+.issues .rel{margin-top:12px; font-size:13px; color:var(--slate)}
+.issues .rel a{color:var(--blue)}
+.issues-note{margin:28px 0 0; font-size:13px; line-height:1.9; color:var(--slate)}
