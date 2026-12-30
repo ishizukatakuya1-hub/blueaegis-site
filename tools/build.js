@@ -280,8 +280,8 @@ const T = {
     srcPrimary: '一次出典', srcSecondary: '経由記事',
     srcCite: s => `${esc(s.publisher)}「${esc(s.title)}」${s.published ? `（${esc(String(s.published))}）` : ''}`,
     disclaimer: '本稿は公表資料に基づく整理であり、法的助言ではありません。',
-    ctaBody: 'Blue Aegis株式会社は、規制対応を検証可能にする技術を研究開発し、その成果を特許として保有・提供しています。規制対応でお困りの場面がありましたら、判断がつかない段階でもご相談ください。',
-    ctaLink: '相談する',
+    ctaBody: 'Blue Aegis株式会社は、規制や技術の変化で生じる事業課題を起点に、規制対応を検証可能にする技術を研究開発しています。お困りの場面がありましたら、判断がつかない段階でもご相談ください。',
+    ctaLink: '事業課題を相談する',
     backlink: '← ブログ一覧へ',
   },
   en: {
@@ -303,8 +303,8 @@ const T = {
     srcPrimary: 'Primary sources', srcSecondary: 'Secondary coverage',
     srcCite: s => `${esc(s.publisher)}, &ldquo;${esc(s.title)}&rdquo;${s.published ? ` (${esc(String(s.published))})` : ''}`,
     disclaimer: 'This note reflects publicly available material and is not legal advice.',
-    ctaBody: 'Blue Aegis Inc. researches and develops technology that makes conformity with regulation verifiable, and holds the results as patents. If you are facing a compliance question — even one you have not yet been able to frame — we are glad to hear from you.',
-    ctaLink: 'Get in touch',
+    ctaBody: 'Blue Aegis Inc. starts from the business problems that changes in regulation and technology create, and develops technology that makes conformity with regulation verifiable. If you are facing such a problem — even one you have not yet been able to frame — we are glad to hear from you.',
+    ctaLink: 'Discuss a business problem',
     backlink: '← Back to Blog',
   },
 };
@@ -536,7 +536,7 @@ function notFoundHtml() {
 
   <div class="cta">
     <p>お探しの内容が見つからない場合や、規制対応でお困りの場面がある場合は、判断がつかない段階でもご相談ください。</p>
-    <a href="/index.html#contact">相談する</a>
+    <a href="/index.html#contact">事業課題を相談する</a>
   </div>
 </main>`
   });
@@ -676,7 +676,7 @@ const FOOT = {
   ja: {
     label: 'サイト案内',
     cols: [
-      ['会社', [['事業内容', 'index.html#business'], ['技術領域', 'index.html#domains'],
+      ['会社', [['課題から探す', 'index.html#issues'], ['事業内容', 'index.html#business'], ['技術領域', 'index.html#domains'],
                 ['知的財産', 'index.html#portfolio'], ['登録済みの特許', 'patents.html'],
                 ['ライセンス', 'index.html#licensing'], ['会社概要', 'index.html#company']]],
       ['発信', [['ブログ', 'blog/index.html'], ['規制解説', 'insights/index.html'],
@@ -690,7 +690,7 @@ const FOOT = {
   en: {
     label: 'Site map',
     cols: [
-      ['Company', [['What we do', 'index.html#business'], ['Where we work', 'index.html#domains'],
+      ['Company', [['Challenges', 'index.html#issues'], ['What we do', 'index.html#business'], ['Where we work', 'index.html#domains'],
                    ['Portfolio', 'index.html#portfolio'], ['Patents', 'patents.html'],
                    ['Working with us', 'index.html#licensing'], ['Company information', 'index.html#company']]],
       ['Writing', [['Blog', 'blog/index.html'], ['Insights', 'insights/index.html'],

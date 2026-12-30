@@ -68,12 +68,12 @@ var FROM = '';
     }
 
     var lines = [
+      L.labelBody,
+      v('body') || L.blank,
+      '',
       L.labelKind + v('kind'),
       L.labelArea + v('area'),
       L.labelWho  + (v('who') || L.blank),
-      '',
-      L.labelBody,
-      v('body') || L.blank,
       '',
       '--------------------'
     ];
@@ -112,6 +112,7 @@ var FROM = '';
   if (!log || !opts) return;
 
   var picked = {};
+  var filled = '';                     /* 前回ナビが入れた文。やり直したときはこれだけを差し替える */
 
   function say(text, who){
     if (!text) return;
@@ -159,9 +160,12 @@ var FROM = '';
       }
     });
     var body = form.querySelector('[name="body"]');
-    if (body && picked.body) {
-      var had = body.value.replace(/\s+$/, '');
-      body.value = had ? had + '\n' + picked.body : picked.body;
+    if (body) {
+      var had = body.value;
+      if (filled) had = had.split('\n').filter(function(l){ return l !== filled; }).join('\n');
+      had = had.replace(/\s+$/, '');
+      filled = picked.body || '';
+      body.value = had && filled ? had + '\n' + filled : had || filled;
       try { body.focus({ preventScroll: true }); } catch (e) { /* 古い実装では位置指定なしで諦める */ }
     }
     say(UI.filled, 'says');
