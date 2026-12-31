@@ -60,15 +60,15 @@
   <h2>参照すべき標準と制度</h2>
 
   <ul>
-    <li>C2PA（Coalition for Content Provenance and Authenticity）：コンテンツに来歴情報（作成者、使用ツール、編集履歴）を署名付きで埋め込む仕様</li>
-    <li>電子署名法：電磁的記録に本人の電子署名があれば真正な成立が推定される（第3条）。来歴記録に法的な重みを持たせる際の国内の根拠</li>
+    <li>C2PA（Coalition for Content Provenance and Authenticity）：コンテンツの来歴に関する情報を検証可能な形で扱う仕様。来歴情報の完全性、内容の真実性や個人の本人性を当然に保証するものではない</li>
+    <li>電子署名法：第3条所定の要件を満たす電子署名がされた電磁的記録について真正な成立を推定する規定。C2PAの署名が当然に同条の要件を満たすものではない</li>
     <li>AI事業者ガイドラインの「透明性」「トレーサビリティ」項目</li>
   </ul>
 
   <h2>実務で詰まる点</h2>
 
   <ol>
-    <li>埋め込み型の来歴情報は、コピー・再保存・画面キャプチャで消える。監査で「元ファイル」が手元にないと立証できない</li>
+    <li>来歴情報がコピー・再保存・画面キャプチャ等で失われたり更新されなかったりする場合があり、確認できる範囲が限られる</li>
     <li>生成時に記録しても、誰が記録したかの認証がなければ、記録自体の真正性を問われる</li>
     <li>出力だけ残して入力（プロンプト・参照文書）を残していないと、「なぜその出力になったか」が説明できない</li>
   </ol>
@@ -82,19 +82,19 @@
   <p>当社は、規制対応の適合性を人手の運用ではなく仕組みとして担保する技術を研究開発し、その成果を特許出願として保有しています。本稿が扱う「人工知能の統治と説明責任」の領域についても出願を行っています。詳しくは<a href="../index.html#domains">技術領域</a>をご覧ください。</p>
 
   <div class="cta">
-    <p>自社が対象になるのか、対象だとして何を記録しておくべきか。判断がつかない段階でのご相談を歓迎します。該当性の判断は当社側で行いますので、現在の仕組みをお聞かせいただくだけで構いません。</p>
+    <p>規制対応に関する自社の確認事項を整理し、記録・システム設計など技術面の課題についてご相談ください。個別の法的適用や適合性の判断は、専門家にご確認ください。</p>
     <a href="../index.html#contact">相談する</a>
   </div>
 
   <div class="source">
     <p><strong>出典</strong></p>
-    <!-- TODO: 出典URL未確認 ― 仕様書本文を一次資料で確認できていない -->
-    <p>C2PA Technical Specification</p>
+    <p><a href="https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html">C2PA Technical Specification 2.5</a> · <a href="https://spec.c2pa.org/specifications/specifications/2.4/explainer/Explainer.html">C2PA Explainer 2.4</a></p>
     <p>電子署名及び認証業務に関する法律（平成12年法律第102号）<br>
     <a href="https://laws.e-gov.go.jp/law/412AC0000000102/" rel="noopener">https://laws.e-gov.go.jp/law/412AC0000000102/</a></p>
     <p>AI事業者ガイドライン（第1.2版）総務省・経済産業省<br>
     <a href="https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html" rel="noopener">https://www.soumu.go.jp/main_sosiki/kenkyu/ai_network/02ryutsu20_04000019.html</a></p>
-    <p>本稿は2026年9月10日時点で確認できた公表資料に基づく整理であり、法的助言ではありません。個別の適用可否については専門家にご確認ください。</p>
+    <p>本稿は2026年9月10日時点の公表資料を基に執筆し、2026年12月31日に出典と適用範囲の表現を確認・修正しました。</p>
+    <p class="insight-disclaimer"><strong>免責事項</strong><br>本記事は、公開情報に基づく一般的な情報提供を目的としたものであり、法的助言を構成するものではありません。法令・規制等は改正される場合があり、その適用関係は個別の事情によって異なります。具体的な対応については、最新の公式資料をご確認のうえ、必要に応じて専門家にご相談ください。 <a href="../disclaimer.html">当社の免責事項</a></p>
   </div>
 
   <p class="backlink"><a href="index.html">← 解説の一覧へ</a></p>
