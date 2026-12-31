@@ -676,7 +676,7 @@ const FOOT = {
   ja: {
     label: 'サイト案内',
     cols: [
-      ['会社', [['課題から探す', 'index.html#issues'], ['事業内容', 'index.html#business'], ['技術領域', 'index.html#domains'],
+      ['会社', [['学習センター', 'index.html#learn'], ['課題から探す', 'index.html#issues'], ['事業内容', 'index.html#business'], ['技術領域', 'index.html#domains'],
                 ['知的財産', 'index.html#portfolio'], ['登録済みの特許', 'patents.html'],
                 ['ライセンス', 'index.html#licensing'], ['会社概要', 'index.html#company']]],
       ['発信', [['ブログ', 'blog/index.html'], ['規制解説', 'insights/index.html'],
@@ -690,7 +690,7 @@ const FOOT = {
   en: {
     label: 'Site map',
     cols: [
-      ['Company', [['Challenges', 'index.html#issues'], ['What we do', 'index.html#business'], ['Where we work', 'index.html#domains'],
+      ['Company', [['Learning centre', 'index.html#learn'], ['Challenges', 'index.html#issues'], ['What we do', 'index.html#business'], ['Where we work', 'index.html#domains'],
                    ['Portfolio', 'index.html#portfolio'], ['Patents', 'patents.html'],
                    ['Working with us', 'index.html#licensing'], ['Company information', 'index.html#company']]],
       ['Writing', [['Blog', 'blog/index.html'], ['Insights', 'insights/index.html'],
@@ -834,6 +834,25 @@ function finish(loaded, tagPages) {
         .map(p => p.desc);
       const block = relatedHtml(desc, cls, siblings, tagsOf);
       if (block) html = html.replace('<p class="backlink">', block + '<p class="backlink">');
+      /* 読了後の学習導線。公開済み解説の読者が自社の確認項目を整理できるようにする。 */
+      if (cls.section === 'insights' || cls.section === 'blog') {
+        const ja = cls.lang === 'ja';
+        const learnUrl = langRoot(upFrom(rel), cls.lang) + 'index.html#learn';
+        const learning = '<aside class="article-learning"><p class="article-learning-title">' +
+          (ja ? '読んだ知識を、自社の課題整理へ。' : 'Turn your reading into an internal checklist.') + '</p><p>' +
+          (ja ? '関連するテーマを選んで、理解を深め、次に確認することを整理できます。無料・登録不要です。' : 'Choose a relevant topic, build your understanding and identify what to check next. Free, no registration.') + '</p><a href="' + learnUrl + '">' +
+          (ja ? '学習センターで確認する' : 'Explore the learning centre') + ' →</a></aside>';
+        html = html.replace('<p class="backlink">', learning + '<p class="backlink">');
+      }
+    }
+
+    /* --- 規制解説の統一免責文（新規記事で記載漏れがある場合も補完） --- */
+    if (cls.kind === 'article' && cls.section === 'insights' && !html.includes('class="insight-disclaimer"')) {
+      const ja = cls.lang === 'ja';
+      const notice = ja ? "<p class=\"insight-disclaimer\"><strong>免責事項</strong><br>本記事は、公開情報に基づく一般的な情報提供を目的としたものであり、法的助言を構成するものではありません。法令・規制等は改正される場合があり、その適用関係は個別の事情によって異なります。具体的な対応については、最新の公式資料をご確認のうえ、必要に応じて専門家にご相談ください。 <a href=\"../disclaimer.html\">当社の免責事項</a></p>" : "<p class=\"insight-disclaimer\"><strong>Disclaimer</strong><br>This article is intended to provide general information based on publicly available materials and does not constitute legal advice. Laws and regulations may change, and their application depends on individual circumstances. For specific actions, please consult the latest official materials and seek advice from a qualified professional as necessary. <a href=\"../disclaimer.html\">Our disclaimer</a></p>";
+      const source = /<div class="source">[\s\S]*?<\/div>/;
+      if (source.test(html)) html = html.replace(source, m => m.replace('</div>', notice + '</div>'));
+      else html = html.replace('</main>', notice + '</main>');
     }
 
     /* --- 規制解説の購読導線 ---

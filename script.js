@@ -226,3 +226,71 @@ var FROM = '';
   }, { threshold: 0.6 });
   io.observe(el);
 })();
+
+
+/* Learning Centre: local-only education and self-assessment. No account, storage, or network requests. */
+(function(){
+  var root = document.getElementById('learn');
+  if (!root) return;
+  var ja = document.documentElement.lang === 'ja';
+  var tr = function(j,e){ return ja ? j : e; };
+  var topics = Array.from(root.querySelectorAll('.learn-topic'));
+  var panels = Array.from(root.querySelectorAll('.learn-track'));
+  var form = document.getElementById('inq');
+  if (!topics.length || topics.length !== panels.length) return;
+  root.classList.add('learn-live');
+  function active(i){
+    topics.forEach(function(b,n){ b.setAttribute('aria-pressed',String(n===i)); });
+    panels.forEach(function(p,n){ p.hidden=n!==i; });
+  }
+  active(0);
+  topics.forEach(function(b,i){ b.addEventListener('click',function(){ active(i); }); });
+  panels.forEach(function(panel){
+    var quiz = panel.querySelector('.learn-quiz');
+    var feedback=quiz.querySelector('.learn-feedback');
+    var answers=Array.from(quiz.querySelectorAll('[data-answer]'));
+    feedback.hidden=true;
+    answers.forEach(function(b){b.addEventListener('click',function(){
+      answers.forEach(function(a){a.setAttribute('aria-pressed',String(a===b));});
+      var correct=b.dataset.answer==='yes';
+      feedback.textContent=(correct?tr('その通りです。','That is right. '):tr('もう一つの視点も考えてみましょう。','Consider the other perspective, too. '))+feedback.dataset.explanation;
+      feedback.hidden=false;
+      feedback.setAttribute('role','status');
+    });});
+    var checks=Array.from(panel.querySelectorAll('[data-check]'));
+    var result=panel.querySelector('.learn-result'), status=panel.querySelector('.learn-status');
+    var list=result.querySelector('[data-result-list]'), intro=result.querySelector('[data-result-intro]');
+    var summary='';
+    function clear(){ summary='';result.hidden=true;status.textContent=''; }
+    checks.forEach(function(c){c.addEventListener('change',clear);});
+    panel.querySelector('[data-plan]').addEventListener('click',function(){
+      clear();
+      var missing=checks.find(function(c){return !c.value;});
+      if(missing){status.textContent=tr('3つの項目を選択してください。','Please answer all three questions.');missing.focus();return;}
+      var gaps=checks.filter(function(c){return c.value!=='yes';});
+      intro.textContent=gaps.length?tr('未確認・不明な項目から、次の確認を始めましょう。','Start with the items you have not checked or are unsure about.'):tr('3項目とも確認済みです。内容と根拠が現在の業務に合っているか、定期的に見直しましょう。','All three items are marked as checked. Revisit the evidence regularly as your operations change.');
+      list.replaceChildren();
+      var actions=gaps.length?gaps.map(function(c){return c.dataset.action;}):[tr('確認済みの内容と根拠を担当者と再確認する','Review the existing answers and evidence with the responsible team.')];
+      actions.forEach(function(action){var li=document.createElement('li');li.textContent=action;list.appendChild(li);});
+      var lines=[tr('Blue Aegis 学習・社内確認メモ','Blue Aegis learning checklist'),tr('テーマ：','Topic: ')+panel.dataset.title,'',tr('社内確認項目','Internal checks')];
+      checks.forEach(function(c){lines.push(c.getAttribute('aria-label')+' — '+c.options[c.selectedIndex].text);});
+      lines.push('',tr('次に確認すること','Next steps'),...actions.map(function(a){return '• '+a;}),'',tr('自己申告の整理です。適合性等を判定するものではありません。','This is a summary of self-reported answers, not a compliance determination.'));
+      summary=lines.join('\n');result.hidden=false;status.textContent=tr('確認メモを作成しました。','Your checklist is ready.');
+      result.scrollIntoView({block:'nearest'});
+    });
+    result.querySelector('[data-download]').addEventListener('click',function(){
+      if(!summary)return;
+      var blob=new Blob(['\uFEFF'+summary],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='Blue-Aegis-learning-checklist.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    });
+    result.querySelector('[data-consult]').addEventListener('click',function(){
+      if(!summary||!form)return;
+      var body=form.querySelector('[name="body"]');
+      if(!body)return;
+      if(!body.value.includes(summary))body.value=body.value.trim()?(body.value.trim()+'\n\n'+summary):summary;
+      var area=Array.from(form.querySelectorAll('input[name="area"]')).find(function(c){return c.value===panel.dataset.area;});
+      if(area)area.checked=true;
+      form.scrollIntoView({block:'start'});body.focus({preventScroll:true});
+    });
+  });
+})();
